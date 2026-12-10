@@ -4,123 +4,195 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>siMATA - SDN Sukamanah 03</title>
+  <title>Login siMATA - SDN Sukamanah 03</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: Arial, sans-serif;
-    }
-
+    * { box-sizing: border-box; }
     body {
-      background: #f3f6fb;
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: #f1f5f9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
       color: #172554;
     }
-
-    header {
+    .container {
+      width: 100%;
+      max-width: 420px;
+      background: white;
+      padding: 36px;
+      border-radius: 20px;
+      box-shadow: 0 15px 45px rgba(15, 23, 42, .08);
+    }
+    .logo {
+      width: 62px;
+      height: 62px;
+      border-radius: 18px;
       background: #102a56;
       color: white;
-      padding: 24px;
+      display: grid;
+      place-items: center;
+      font-size: 25px;
+      font-weight: bold;
+      margin-bottom: 22px;
     }
-
-    header h1 {
-      font-size: 28px;
-      letter-spacing: 1px;
-    }
-
-    header p {
-      margin-top: 7px;
-      color: #cbd5e1;
+    h1 { margin: 0; font-size: 29px; }
+    .subtitle {
+      color: #64748b;
+      line-height: 1.5;
+      margin: 9px 0 28px;
       font-size: 14px;
     }
-
-    main {
-      max-width: 900px;
-      margin: 35px auto;
-      padding: 20px;
-    }
-
-    .welcome {
-      margin-bottom: 25px;
-    }
-
-    .welcome h2 {
-      font-size: 24px;
-      margin-bottom: 8px;
-    }
-
-    .welcome p {
-      color: #64748b;
-    }
-
-    .card {
-      background: white;
-      padding: 25px;
-      border-radius: 16px;
-      box-shadow: 0 5px 20px #0f172a0d;
-      margin-bottom: 18px;
-    }
-
-    .card h3 {
-      margin-bottom: 10px;
-    }
-
-    .card p {
-      color: #64748b;
-      line-height: 1.6;
-    }
-
-    .status {
-      display: inline-block;
-      margin-top: 15px;
-      padding: 7px 12px;
-      background: #dcfce7;
-      color: #166534;
-      border-radius: 20px;
-      font-size: 12px;
+    label {
+      display: block;
+      font-size: 13px;
       font-weight: bold;
+      margin: 17px 0 8px;
     }
-
-    footer {
+    input {
+      width: 100%;
+      padding: 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus { border-color: #2563eb; }
+    button {
+      width: 100%;
+      border: 0;
+      background: #102a56;
+      color: white;
+      padding: 15px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 24px;
+    }
+    button:disabled { opacity: .6; cursor: wait; }
+    #message {
+      display: none;
+      margin-top: 18px;
+      padding: 13px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .footer {
       text-align: center;
-      padding: 25px;
+      margin-top: 28px;
       color: #94a3b8;
-      font-size: 12px;
+      font-size: 11px;
     }
   </style>
 </head>
-
 <body>
-  <header>
+  <main class="container">
+    <div class="logo">M</div>
     <h1>siMATA</h1>
-    <p>Sistem Manajemen Guru SDN Sukamanah 03</p>
-  </header>
+    <p class="subtitle">
+      Sistem Manajemen Guru<br>
+      SDN Sukamanah 03
+    </p>
 
-  <main>
-    <section class="welcome">
-      <h2>Selamat Datang di siMATA</h2>
-      <p>Sistem informasi dan manajemen aktivitas guru sekolah.</p>
-    </section>
+    <form id="loginForm">
+      <label for="email">Email</label>
+      <input id="email" type="email"
+        placeholder="Masukkan email akun"
+        autocomplete="username" required>
 
-    <section class="card">
-      <h3>Portal Admin & Guru</h3>
-      <p>
-        Satu platform untuk mengelola administrasi guru,
-        jurnal pembelajaran, soal ujian, dan data peserta didik.
-      </p>
-      <span class="status">PONDASI APLIKASI BERHASIL DIBUAT</span>
-    </section>
+      <label for="password">Password</label>
+      <input id="password" type="password"
+        placeholder="Masukkan password"
+        autocomplete="current-password" required>
 
-    <section class="card">
-      <h3>SDN Sukamanah 03</h3>
-      <p>Membangun pengelolaan sekolah yang lebih sederhana,
-      teratur, dan terintegrasi.</p>
-    </section>
+      <button id="loginButton" type="submit">MASUK</button>
+    </form>
+
+    <div id="message" role="status"></div>
+
+    <div class="footer">
+      © 2026 siMATA · SDN Sukamanah 03
+    </div>
   </main>
 
-  <footer>
-    © 2026 siMATA - SDN Sukamanah 03
-  </footer>
+  <script>
+    const SUPABASE_URL =
+      "https://ukqadoneibjptnrjiwog.supabase.co";
+
+    const SUPABASE_KEY =
+      "sb_publishable_nNKrvm1mRg-spJM-cINAKQ_zd4SCrHi";
+
+    const client = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    const form = document.getElementById("loginForm");
+    const button = document.getElementById("loginButton");
+    const message = document.getElementById("message");
+
+    function showMessage(text, success = false) {
+      message.style.display = "block";
+      message.style.background = success ? "#dcfce7" : "#fee2e2";
+      message.style.color = success ? "#166534" : "#991b1b";
+      message.textContent = text;
+    }
+
+    form.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      button.disabled = true;
+      button.textContent = "MEMERIKSA AKUN...";
+      message.style.display = "none";
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      try {
+        const { data, error } =
+          await client.auth.signInWithPassword({ email, password });
+
+        if (error) throw error;
+
+        const { data: profile, error: profileError } =
+          await client
+            .from("profiles")
+            .select("full_name, role, is_active")
+            .eq("id", data.user.id)
+            .single();
+
+        if (profileError || !profile) {
+          await client.auth.signOut();
+          throw new Error("Profil akun tidak ditemukan.");
+        }
+
+        if (!profile.is_active) {
+          await client.auth.signOut();
+          throw new Error("Akun kamu sedang dinonaktifkan. Hubungi Admin.");
+        }
+
+        const roleName =
+          profile.role === "admin" ? "Admin Kepala Sekolah" : "Guru";
+
+        showMessage(
+          "Login berhasil! Selamat datang, " +
+          profile.full_name + ". Peran: " + roleName +
+          ". Dashboard sedang kita siapkan.",
+          true
+        );
+
+      } catch (error) {
+        showMessage(error.message || "Login gagal. Periksa email dan password.");
+      } finally {
+        button.disabled = false;
+        button.textContent = "MASUK";
+      }
+    });
+  </script>
 </body>
 </html>

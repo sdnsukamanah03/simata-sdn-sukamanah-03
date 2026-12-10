@@ -2,506 +2,218 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>siMATA | SDN Sukamanah 03</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'DM Sans', sans-serif;
-      min-height: 100vh;
-      background: #eef2f8;
-      color: #17233d;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1100px;
-      min-height: 650px;
-      background: white;
-      border-radius: 28px;
-      overflow: hidden;
-      display: grid;
-      grid-template-columns: 1.1fr .9fr;
-      box-shadow: 0 25px 80px rgba(23, 35, 61, .13);
-    }
-
-    .left {
-      padding: 48px;
-      color: white;
-      background:
-        radial-gradient(circle at 15% 15%, rgba(63,140,255,.35), transparent 35%),
-        linear-gradient(145deg, #101e3d, #172f5b 60%, #1d4b83);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .brand-logos {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .brand-logos img {
-      width: 55px;
-      height: 55px;
-      object-fit: contain;
-      background: white;
-      border-radius: 14px;
-      padding: 5px;
-    }
-
-    .brand-name {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: 1px;
-    }
-
-    .brand-sub {
-      font-size: 11px;
-      color: #b8c9e7;
-      letter-spacing: 2px;
-      margin-top: 3px;
-    }
-
-    .hero { margin: 75px 0; position: relative; z-index: 1; }
-
-    .tag {
-      display: inline-block;
-      border: 1px solid rgba(255,255,255,.25);
-      background: rgba(255,255,255,.09);
-      padding: 8px 14px;
-      border-radius: 30px;
-      font-size: 11px;
-      letter-spacing: 1.5px;
-      margin-bottom: 24px;
-    }
-
-    .hero h1 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: clamp(34px, 4vw, 48px);
-      line-height: 1.15;
-      font-weight: 800;
-      margin-bottom: 20px;
-    }
-
-    .hero h1 span { color: #79b5ff; }
-
-    .hero p {
-      max-width: 420px;
-      color: #c4d2e8;
-      font-size: 15px;
-      line-height: 1.8;
-    }
-
-    .features {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .feature {
-      padding: 16px;
-      border: 1px solid rgba(255,255,255,.13);
-      background: rgba(255,255,255,.07);
-      border-radius: 15px;
-      font-size: 12px;
-      color: #d9e5f6;
-    }
-
-    .feature strong {
-      display: block;
-      color: white;
-      font-size: 13px;
-      margin-bottom: 5px;
-    }
-
-    .left-footer {
-      margin-top: 35px;
-      font-size: 11px;
-      color: #9db1d0;
-    }
-
-    .right {
-      padding: 55px 48px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .school-logos {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 15px;
-      margin-bottom: 28px;
-    }
-
-    .school-logos img {
-      width: 65px;
-      height: 65px;
-      object-fit: contain;
-      padding: 5px;
-      border: 1px solid #edf0f5;
-      border-radius: 15px;
-      background: white;
-    }
-
-    .school-title {
-      text-align: center;
-      margin-bottom: 35px;
-    }
-
-    .school-title h2 {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 25px;
-      font-weight: 800;
-      color: #17233d;
-    }
-
-    .school-title p {
-      color: #8290a7;
-      font-size: 12px;
-      margin-top: 7px;
-    }
-
-    .welcome {
-      font-size: 23px;
-      font-weight: 800;
-      margin-bottom: 8px;
-    }
-
-    .desc {
-      color: #8490a4;
-      font-size: 13px;
-      margin-bottom: 28px;
-    }
-
-    label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 9px;
-      color: #35435d;
-    }
-
-    .field { margin-bottom: 20px; }
-
-    input {
-      width: 100%;
-      height: 51px;
-      border: 1px solid #e0e6ef;
-      background: #f9fafc;
-      border-radius: 12px;
-      padding: 0 15px;
-      font: inherit;
-      font-size: 13px;
-      outline: none;
-      transition: .2s;
-    }
-
-    input:focus {
-      border-color: #3478db;
-      background: white;
-      box-shadow: 0 0 0 4px rgba(52,120,219,.09);
-    }
-
-    .password-wrap { position: relative; }
-
-    .password-wrap input { padding-right: 65px; }
-
-    .toggle {
-      position: absolute;
-      right: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      border: 0;
-      background: none;
-      color: #3478db;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .login-btn {
-      width: 100%;
-      height: 52px;
-      border: none;
-      border-radius: 12px;
-      background: linear-gradient(110deg, #2467c8, #3989ee);
-      color: white;
-      font: inherit;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 9px 22px rgba(39,112,207,.22);
-      transition: .2s;
-    }
-
-    .login-btn:hover { transform: translateY(-2px); }
-    .login-btn:disabled { opacity: .65; cursor: wait; transform: none; }
-
-    .message {
-      display: none;
-      padding: 12px 14px;
-      border-radius: 10px;
-      font-size: 12px;
-      line-height: 1.5;
-      margin-top: 17px;
-    }
-
-    .message.error {
-      display: block;
-      color: #a52d3b;
-      background: #fff0f1;
-      border: 1px solid #ffd9dd;
-    }
-
-    .message.success {
-      display: block;
-      color: #176b49;
-      background: #eaf8f1;
-      border: 1px solid #c8edda;
-    }
-
-    .security {
-      text-align: center;
-      font-size: 11px;
-      color: #9aa5b6;
-      margin-top: 25px;
-    }
-
-    .bottom {
-      text-align: center;
-      font-size: 11px;
-      color: #a2acbb;
-      margin-top: 35px;
-    }
-
-    @media(max-width: 800px) {
-      body { padding: 12px; }
-      .container { grid-template-columns: 1fr; max-width: 500px; }
-      .left { padding: 30px; min-height: 380px; }
-      .hero { margin: 45px 0; }
-      .hero h1 { font-size: 36px; }
-      .features { display: none; }
-      .left-footer { margin-top: 0; }
-      .right { padding: 38px 28px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>siMATA | SDN Sukamanah 03</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:#071329;color:#fff;min-height:100vh;display:grid;place-items:center;padding:24px;overflow-x:hidden}
+body:before{content:"";position:fixed;width:650px;height:650px;border-radius:50%;background:#1768d8;filter:blur(180px);opacity:.23;top:-280px;left:-180px}
+body:after{content:"";position:fixed;width:500px;height:500px;border-radius:50%;background:#13b8c8;filter:blur(180px);opacity:.13;bottom:-250px;right:-120px}
+.container{width:100%;max-width:1120px;min-height:680px;display:grid;grid-template-columns:1.08fr .92fr;background:#101e37;border:1px solid rgba(255,255,255,.1);border-radius:28px;overflow:hidden;position:relative;z-index:1;box-shadow:0 35px 100px rgba(0,0,0,.4)}
+.left{padding:48px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,rgba(28,67,126,.7),rgba(10,25,50,.95)),radial-gradient(circle at 80% 30%,#2367b8,transparent 45%)}
+.brand{display:flex;align-items:center;gap:13px}
+.brand img{width:52px;height:52px;object-fit:contain;background:white;border-radius:14px;padding:5px}
+.brand strong{font:800 23px 'Plus Jakarta Sans';letter-spacing:1px}
+.brand small{display:block;color:#9eb8dc;font-size:10px;letter-spacing:2px;margin-top:4px}
+.hero{margin:70px 0}
+.tag{display:inline-block;border:1px solid #456a9a;background:#ffffff0d;padding:8px 13px;border-radius:30px;font-size:10px;letter-spacing:2px;color:#b8d6ff}
+.hero h1{font:800 clamp(36px,4vw,54px)/1.12 'Plus Jakarta Sans';margin:25px 0 18px;letter-spacing:-1.5px}
+.hero h1 span{color:#68b7ff}
+.hero p{color:#b4c7e2;line-height:1.9;font-size:14px;max-width:430px}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.feature{border:1px solid #ffffff19;background:#ffffff0b;padding:16px;border-radius:15px;color:#b9cbe4;font-size:11px;line-height:1.6}
+.feature b{display:block;color:white;font-size:12px;margin-bottom:4px}
+.foot{font-size:10px;color:#7893b9;margin-top:30px;letter-spacing:1px}
+.right{background:#f8faff;color:#15233c;padding:52px;display:flex;flex-direction:column;justify-content:center}
+.logos{display:flex;justify-content:center;gap:14px;margin-bottom:25px}
+.logos img{width:64px;height:64px;object-fit:contain;background:white;border:1px solid #e8edf5;border-radius:17px;padding:5px}
+.school{text-align:center;margin-bottom:38px}
+.school h2{font:800 19px 'Plus Jakarta Sans';letter-spacing:.5px}
+.school p{font-size:11px;color:#8794a9;margin-top:7px}
+.welcome{font:800 26px 'Plus Jakarta Sans';letter-spacing:-.7px}
+.desc{font-size:13px;color:#8793a7;margin:8px 0 28px}
+label{font-size:11px;font-weight:800;letter-spacing:1px;display:block;margin-bottom:9px;color:#42516b}
+.field{margin-bottom:19px}
+input{width:100%;height:52px;border:1px solid #e0e6ef;border-radius:12px;padding:0 15px;font:13px 'DM Sans';background:white;outline:none;transition:.2s}
+input:focus{border-color:#3987ec;box-shadow:0 0 0 4px #3987ec18}
+.pass{position:relative}
+.pass input{padding-right:75px}
+.toggle{position:absolute;right:14px;top:50%;transform:translateY(-50%);border:0;background:none;color:#2875d1;font-weight:800;font-size:10px;cursor:pointer}
+.submit{width:100%;height:53px;border:0;border-radius:12px;color:white;background:linear-gradient(110deg,#1765ca,#3697f3);font:800 13px 'DM Sans';letter-spacing:.5px;cursor:pointer;box-shadow:0 10px 22px #2878d52b;transition:.2s}
+.submit:hover{transform:translateY(-2px);box-shadow:0 14px 26px #2878d545}
+.submit:disabled{opacity:.6;cursor:wait;transform:none}
+.message{display:none;padding:12px 14px;margin-top:15px;border-radius:10px;font-size:12px;line-height:1.5}
+.message.error{display:block;color:#a22c3c;background:#fff0f1;border:1px solid #ffd7dc}
+.message.success{display:block;color:#176a49;background:#e9f8f0;border:1px solid #c8edda}
+.secure{text-align:center;font-size:10px;color:#98a4b6;margin-top:23px}
+.copyright{text-align:center;color:#aab4c3;font-size:10px;margin-top:28px}
+@media(max-width:800px){body{padding:12px}.container{grid-template-columns:1fr;max-width:500px}.left{padding:30px;min-height:390px}.hero{margin:45px 0}.hero h1{font-size:38px}.features{display:none}.right{padding:38px 28px}}
+</style>
 </head>
-
 <body>
-  <main class="container">
+<main class="container">
+<section class="left">
+  <div class="brand">
+    <img src="./Logo%20siMATA%20dengan%20Ikon%20Buku%20Digital.png" alt="Logo siMATA">
+    <div><strong>siMATA</strong><small>SMART SCHOOL MANAGEMENT</small></div>
+  </div>
+  <div class="hero">
+    <span class="tag">DIGITAL WORKSPACE · 2026</span>
+    <h1>Manage Better.<br><span>Teach Smarter.</span></h1>
+    <p>Satu ruang digital untuk mengelola administrasi guru, jurnal pembelajaran, arsip penilaian, dan data sekolah SDN Sukamanah 03 secara terintegrasi.</p>
+  </div>
+  <div>
+    <div class="features">
+      <div class="feature"><b>01 / JURNAL GURU</b>Dokumentasi pembelajaran dalam satu sistem.</div>
+      <div class="feature"><b>02 / ARSIP PAT & PAS</b>Pengelolaan dokumen penilaian.</div>
+      <div class="feature"><b>03 / DATA SEKOLAH</b>Informasi guru dan peserta didik.</div>
+      <div class="feature"><b>04 / MONITORING</b>Pemantauan aktivitas secara terpusat.</div>
+    </div>
+    <div class="foot">SDN SUKAMANAH 03 · DIGITAL TRANSFORMATION</div>
+  </div>
+</section>
 
-    <section class="left">
-      <div class="brand-logos">
-        <img src="./Logo%20siMATA%20dengan%20Ikon%20Buku%20Digital.png" alt="Logo siMATA">
-        <img src="./logo%20sdn%20sukamanah%2003.png" alt="Logo sekolah">
-        <div>
-          <div class="brand-name">siMATA</div>
-          <div class="brand-sub">SISTEM MANAJEMEN GURU</div>
-        </div>
+<section class="right">
+  <div class="logos">
+    <img src="./Logo%20siMATA%20dengan%20Ikon%20Buku%20Digital.png" alt="Logo siMATA">
+    <img src="./logo%20sdn%20sukamanah%2003.png" alt="Logo sekolah">
+  </div>
+  <div class="school">
+    <h2>SDN SUKAMANAH 03</h2>
+    <p>Sistem Manajemen Guru dan Administrasi Sekolah</p>
+  </div>
+  <div class="welcome">Selamat datang 👋</div>
+  <p class="desc">Masuk menggunakan akun yang telah diberikan Admin.</p>
+
+  <form id="loginForm">
+    <div class="field">
+      <label for="email">EMAIL AKUN</label>
+      <input id="email" type="email" placeholder="nama@email.com" autocomplete="username" required>
+    </div>
+    <div class="field">
+      <label for="password">PASSWORD</label>
+      <div class="pass">
+        <input id="password" type="password" placeholder="Masukkan password" autocomplete="current-password" required>
+        <button class="toggle" id="toggle" type="button">LIHAT</button>
       </div>
+    </div>
+    <button class="submit" id="submit" type="submit">MASUK KE SISTEM →</button>
+    <div id="message" class="message" role="status" aria-live="polite"></div>
+  </form>
+  <div class="secure">🔒 Akses terbatas untuk Admin dan Guru SDN Sukamanah 03</div>
+  <div class="copyright">© 2026 siMATA · SDN SUKAMANAH 03</div>
+</section>
+</main>
 
-      <div class="hero">
-        <div class="tag">DIGITAL SCHOOL MANAGEMENT</div>
-        <h1>Satu Sistem.<br><span>Semua Terpantau.</span></h1>
-        <p>
-          Platform manajemen guru SDN Sukamanah 03 untuk
-          mengelola administrasi, jurnal pembelajaran,
-          arsip penilaian, dan data sekolah secara terintegrasi.
-        </p>
-      </div>
+<script>
+const SUPABASE_URL = "https://ukqadoneibjptnrjiwog.supabase.co";
+const SUPABASE_KEY = "sb_publishable_nNKrvm1mRg-spJM-cINAKQ_zd4SCrHi";
 
-      <div>
-        <div class="features">
-          <div class="feature">
-            <strong>01 / Jurnal Guru</strong>
-            Dokumentasi kegiatan pembelajaran.
-          </div>
-          <div class="feature">
-            <strong>02 / Arsip PAT & PAS</strong>
-            Pengelolaan dokumen penilaian.
-          </div>
-          <div class="feature">
-            <strong>03 / Data Sekolah</strong>
-            Informasi guru dan peserta didik.
-          </div>
-          <div class="feature">
-            <strong>04 / Monitoring</strong>
-            Pemantauan aktivitas secara terpusat.
-          </div>
-        </div>
-        <div class="left-footer">SDN SUKAMANAH 03 · DIGITAL WORKSPACE</div>
-      </div>
-    </section>
+const form = document.getElementById("loginForm");
+const submit = document.getElementById("submit");
+const message = document.getElementById("message");
+const password = document.getElementById("password");
 
-    <section class="right">
-      <div class="school-logos">
-        <img src="./Logo%20siMATA%20dengan%20Ikon%20Buku%20Digital.png" alt="Logo siMATA">
-        <img src="./logo%20sdn%20sukamanah%2003.png" alt="Logo SDN Sukamanah 03">
-      </div>
+function showMessage(text, type) {
+  message.textContent = text;
+  message.className = "message " + type;
+}
 
-      <div class="school-title">
-        <h2>SDN SUKAMANAH 03</h2>
-        <p>Sistem Informasi Manajemen Tenaga Administrasi dan Guru</p>
-      </div>
+document.getElementById("toggle").addEventListener("click", () => {
+  password.type = password.type === "password" ? "text" : "password";
+  document.getElementById("toggle").textContent =
+    password.type === "password" ? "LIHAT" : "SEMBUNYI";
+});
 
-      <div class="welcome">Selamat Datang 👋</div>
-      <p class="desc">Silakan masuk menggunakan akun yang telah diberikan Admin.</p>
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  submit.disabled = true;
+  submit.textContent = "MEMERIKSA AKUN...";
+  message.className = "message";
 
-      <form id="loginForm">
-        <div class="field">
-          <label for="email">EMAIL</label>
-          <input id="email" type="email" placeholder="Masukkan email akun" required autocomplete="username">
-        </div>
+  try {
+    const email = document.getElementById("email").value.trim();
+    const passwordValue = password.value;
 
-        <div class="field">
-          <label for="password">PASSWORD</label>
-          <div class="password-wrap">
-            <input id="password" type="password" placeholder="Masukkan password" required autocomplete="current-password">
-            <button class="toggle" type="button" id="togglePassword">LIHAT</button>
-          </div>
-        </div>
+    const loginResponse = await fetch(
+      SUPABASE_URL + "/auth/v1/token?grant_type=password",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_KEY
+        },
+        body: JSON.stringify({ email, password: passwordValue })
+      }
+    );
 
-        <button class="login-btn" id="loginButton" type="submit">
-          MASUK KE SISTEM →
-        </button>
-
-        <div id="message" class="message" role="status" aria-live="polite"></div>
-      </form>
-
-      <div class="security">🔒 Akses terbatas untuk Admin dan Guru SDN Sukamanah 03</div>
-      <div class="bottom">© 2026 siMATA · SDN SUKAMANAH 03</div>
-    </section>
-  </main>
-
-  <script>
-    const SUPABASE_URL = "https://ukqadoneibjptnrjiwog.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_nNKrvm1mRg-spJM-cINAKQ_zd4SCrHi";
-
-    const form = document.getElementById("loginForm");
-    const button = document.getElementById("loginButton");
-    const message = document.getElementById("message");
-    const passwordInput = document.getElementById("password");
-    const togglePassword = document.getElementById("togglePassword");
-
-    function showMessage(text, type) {
-      message.textContent = text;
-      message.className = "message " + type;
+    const loginData = await loginResponse.json();
+    if (!loginResponse.ok) {
+      throw new Error(loginData.msg || loginData.message || loginData.error_description || "Email atau password tidak sesuai.");
     }
 
-    togglePassword.addEventListener("click", function () {
-      const isPassword = passwordInput.type === "password";
-      passwordInput.type = isPassword ? "text" : "password";
-      togglePassword.textContent = isPassword ? "SEMBUNYI" : "LIHAT";
-    });
+    const accessToken = loginData.access_token;
+    const user = loginData.user;
 
-    form.addEventListener("submit", async function (event) {
-      event.preventDefault();
-
-      const email = document.getElementById("email").value.trim();
-      const password = passwordInput.value;
-
-      button.disabled = true;
-      button.textContent = "MEMERIKSA AKUN...";
-      message.className = "message";
-      message.textContent = "";
-
-      try {
-        const loginResponse = await fetch(
-          SUPABASE_URL + "/auth/v1/token?grant_type=password",
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "apikey": SUPABASE_KEY
-            },
-            body: JSON.stringify({ email, password })
-          }
-        );
-
-        const loginData = await loginResponse.json();
-
-        if (!loginResponse.ok) {
-          throw new Error(
-            loginData.msg || loginData.message || loginData.error_description ||
-            "Email atau password tidak sesuai."
-          );
+    const profileResponse = await fetch(
+      SUPABASE_URL + "/rest/v1/profiles?id=eq." +
+      encodeURIComponent(user.id) +
+      "&select=id,full_name,email,role,is_active",
+      {
+        headers: {
+          "apikey": SUPABASE_KEY,
+          "Authorization": "Bearer " + accessToken
         }
-
-        const accessToken = loginData.access_token;
-        const user = loginData.user;
-
-        const profileResponse = await fetch(
-          SUPABASE_URL + "/rest/v1/profiles?id=eq." +
-          encodeURIComponent(user.id) +
-          "&select=id,full_name,email,role,is_active",
-          {
-            headers: {
-              "apikey": SUPABASE_KEY,
-              "Authorization": "Bearer " + accessToken
-            }
-          }
-        );
-
-        const profiles = await profileResponse.json();
-
-        if (!profileResponse.ok) {
-          throw new Error("Tidak dapat memeriksa profil akun.");
-        }
-
-        if (!profiles || profiles.length === 0) {
-          throw new Error("Profil akun tidak ditemukan. Hubungi Admin.");
-        }
-
-        const profile = profiles[0];
-
-        if (!profile.is_active) {
-          throw new Error("Akun Anda sedang dinonaktifkan. Hubungi Admin.");
-        }
-
-        // Simpan sesi agar halaman dashboard dapat memeriksa akun.
-        localStorage.setItem("simata_session", JSON.stringify({
-          access_token: accessToken,
-          refresh_token: loginData.refresh_token,
-          user: user
-        }));
-
-        if (profile.role === "admin") {
-          showMessage("Login berhasil! Mengalihkan ke Dashboard Admin...", "success");
-          window.location.href = "admin.html";
-        } else if (profile.role === "guru") {
-          showMessage("Login berhasil. Dashboard Guru sedang disiapkan.", "success");
-          button.disabled = false;
-          button.textContent = "MASUK KE SISTEM →";
-        } else {
-          localStorage.removeItem("simata_session");
-          throw new Error("Hak akses akun tidak dikenali. Hubungi Admin.");
-        }
-
-      } catch (error) {
-        showMessage(error.message || "Terjadi kesalahan. Silakan coba lagi.", "error");
-        button.disabled = false;
-        button.textContent = "MASUK KE SISTEM →";
       }
-    });
-  </script>
+    );
+
+    const profiles = await profileResponse.json();
+    if (!profileResponse.ok) {
+      throw new Error(profiles.message || profiles.details || "Tidak dapat membaca profil akun.");
+    }
+    if (!profiles || profiles.length === 0) {
+      throw new Error("Profil akun tidak ditemukan. Hubungi Admin.");
+    }
+
+    const profile = profiles[0];
+    if (!profile.is_active) {
+      throw new Error("Akun sedang dinonaktifkan. Hubungi Admin.");
+    }
+
+    // Format sesi ini harus sama dengan yang dibaca admin.html.
+    const session = {
+      user_id: user.id,
+      access_token: accessToken,
+      refresh_token: loginData.refresh_token,
+      user: user
+    };
+    localStorage.setItem("simata_session", JSON.stringify(session));
+
+    if (profile.role === "admin") {
+      showMessage("Login berhasil. Membuka Dashboard Admin...", "success");
+      window.location.replace("./admin.html");
+      return;
+    }
+
+    if (profile.role === "guru") {
+      showMessage("Login berhasil. Dashboard Guru sedang disiapkan.", "success");
+      submit.disabled = false;
+      submit.textContent = "MASUK KE SISTEM →";
+      return;
+    }
+
+    localStorage.removeItem("simata_session");
+    throw new Error("Hak akses akun tidak dikenali. Hubungi Admin.");
+
+  } catch (error) {
+    showMessage(error.message || "Terjadi kesalahan. Silakan coba lagi.", "error");
+    submit.disabled = false;
+    submit.textContent = "MASUK KE SISTEM →";
+  }
+});
+</script>
 </body>
 </html>

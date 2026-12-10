@@ -1,1 +1,0 @@
-# simata-sdn-sukamanah-03

@@ -50,23 +50,35 @@ body{
   border-radius:50%;
   right:-190px;
   top:100px;
-  box-shadow:
-    0 0 0 50px #ffffff08,
-    0 0 0 100px #ffffff05;
+  box-shadow:0 0 0 50px #ffffff08,0 0 0 100px #ffffff05;
 }
 
 .brand{
   display:flex;
   align-items:center;
-  gap:14px;
+  gap:15px;
   z-index:1;
 }
 
+.brand-logos{
+  display:flex;
+  align-items:center;
+  gap:9px;
+}
+
 .brand-logo{
-  width:58px;
-  height:58px;
+  width:55px;
+  height:55px;
   object-fit:contain;
+  background:white;
   border-radius:12px;
+  padding:4px;
+}
+
+.brand-divider{
+  width:1px;
+  height:42px;
+  background:#ffffff35;
 }
 
 .brand-name{
@@ -175,11 +187,35 @@ body{
   max-width:410px;
 }
 
+.login-logos{
+  display:flex;
+  align-items:center;
+  gap:13px;
+  margin-bottom:25px;
+}
+
 .login-logo{
   width:65px;
   height:65px;
   object-fit:contain;
-  margin-bottom:20px;
+  background:white;
+  border:1px solid #e7edf5;
+  border-radius:13px;
+  padding:5px;
+}
+
+.login-divider{
+  height:45px;
+  width:1px;
+  background:#dce4ef;
+}
+
+.login-school{
+  font-size:10px;
+  line-height:1.6;
+  font-weight:800;
+  color:#52647b;
+  letter-spacing:.4px;
 }
 
 .login-top{margin-bottom:35px}
@@ -348,6 +384,8 @@ input::placeholder{color:#a6b1c0}
   .features{grid-template-columns:1fr 1fr}
   .hero h1{font-size:35px}
   .right{padding:38px 20px}
+  .brand-logo{width:46px;height:46px}
+  .brand-name{font-size:20px}
 }
 </style>
 </head>
@@ -356,27 +394,36 @@ input::placeholder{color:#a6b1c0}
 
 <div class="page">
 
-  <!-- PANEL IDENTITAS -->
+  <!-- IDENTITAS APLIKASI DAN SEKOLAH -->
 
   <section class="left">
 
     <div class="brand">
-      <img
-        class="brand-logo"
-        src="./Logo%20siMATA%20dengan%20Ikon%20Buku%20Digital.png"
-        alt="Logo siMATA">
+
+      <div class="brand-logos">
+        <img
+          class="brand-logo"
+          src="./Logo%20siMATA%20dengan%20Ikon%20Buku%20Digital.png"
+          alt="Logo siMATA">
+
+        <div class="brand-divider"></div>
+
+        <img
+          class="brand-logo"
+          src="./logo%20sdn%20sukamanah%2003.png"
+          alt="Logo SDN Sukamanah 03">
+      </div>
 
       <div>
         <div class="brand-name">si<span>MATA</span></div>
         <div class="brand-sub">SISTEM MANAJEMEN GURU</div>
       </div>
+
     </div>
 
     <div class="hero">
 
-      <div class="eyebrow">
-        DIGITAL SCHOOL MANAGEMENT
-      </div>
+      <div class="eyebrow">DIGITAL SCHOOL MANAGEMENT</div>
 
       <h1>
         Kelola Sekolah.<br>
@@ -424,16 +471,31 @@ input::placeholder{color:#a6b1c0}
 
   </section>
 
-  <!-- PANEL LOGIN -->
+  <!-- HALAMAN LOGIN -->
 
   <section class="right">
 
     <div class="login">
 
-      <img
-        class="login-logo"
-        src="./Logo%20siMATA%20dengan%20Ikon%20Buku%20Digital.png"
-        alt="Logo siMATA">
+      <div class="login-logos">
+
+        <img
+          class="login-logo"
+          src="./Logo%20siMATA%20dengan%20Ikon%20Buku%20Digital.png"
+          alt="Logo siMATA">
+
+        <div class="login-divider"></div>
+
+        <img
+          class="login-logo"
+          src="./logo%20sdn%20sukamanah%2003.png"
+          alt="Logo SDN Sukamanah 03">
+
+        <div class="login-school">
+          SDN<br>SUKAMANAH 03
+        </div>
+
+      </div>
 
       <div class="login-top">
 
@@ -504,11 +566,7 @@ input::placeholder{color:#a6b1c0}
           MASUK KE siMATA →
         </button>
 
-        <div
-          class="notice"
-          id="message"
-          role="status">
-        </div>
+        <div class="notice" id="message" role="status"></div>
 
       </form>
 
@@ -544,15 +602,12 @@ const message = document.getElementById("message");
 
 function showMessage(text, success=false) {
   message.style.display = "block";
-  message.style.background =
-    success ? "#dcfce7" : "#fee2e2";
-  message.style.color =
-    success ? "#166534" : "#991b1b";
+  message.style.background = success ? "#dcfce7" : "#fee2e2";
+  message.style.color = success ? "#166534" : "#991b1b";
   message.textContent = text;
 }
 
 document.getElementById("togglePassword").onclick = () => {
-
   const field = document.getElementById("password");
   const show = field.type === "password";
 
@@ -570,11 +625,8 @@ form.addEventListener("submit", async (event) => {
   button.textContent = "MEMERIKSA AKUN...";
   message.style.display = "none";
 
-  const email =
-    document.getElementById("email").value.trim();
-
-  const password =
-    document.getElementById("password").value;
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
 
   try {
 
@@ -616,39 +668,21 @@ form.addEventListener("submit", async (event) => {
     const profiles = await profileResponse.json();
 
     if (!profileResponse.ok || !profiles.length) {
-      await fetch(
-        SUPABASE_URL + "/auth/v1/logout",
-        {
-          method: "POST",
-          headers: {
-            "apikey": SUPABASE_KEY,
-            "Authorization": "Bearer " + authData.access_token
-          }
-        }
-      );
-
-      throw new Error(
-        "Profil akun tidak ditemukan. Hubungi Admin."
-      );
+      throw new Error("Profil akun tidak ditemukan. Hubungi Admin.");
     }
 
     const profile = profiles[0];
 
     if (!profile.is_active) {
-      await fetch(
-        SUPABASE_URL + "/auth/v1/logout",
-        {
-          method: "POST",
-          headers: {
-            "apikey": SUPABASE_KEY,
-            "Authorization": "Bearer " + authData.access_token
-          }
+      await fetch(SUPABASE_URL + "/auth/v1/logout", {
+        method: "POST",
+        headers: {
+          "apikey": SUPABASE_KEY,
+          "Authorization": "Bearer " + authData.access_token
         }
-      );
+      });
 
-      throw new Error(
-        "Akun sedang dinonaktifkan. Hubungi Admin."
-      );
+      throw new Error("Akun sedang dinonaktifkan. Hubungi Admin.");
     }
 
     const storage =
@@ -656,32 +690,23 @@ form.addEventListener("submit", async (event) => {
       ? localStorage
       : sessionStorage;
 
-    storage.setItem(
-      "simata_session",
-      JSON.stringify({
-        access_token: authData.access_token,
-        refresh_token: authData.refresh_token,
-        user_id: authData.user.id,
-        role: profile.role,
-        full_name: profile.full_name
-      })
-    );
+    storage.setItem("simata_session", JSON.stringify({
+      access_token: authData.access_token,
+      refresh_token: authData.refresh_token,
+      user_id: authData.user.id,
+      role: profile.role,
+      full_name: profile.full_name
+    }));
 
     showMessage(
-      "Login berhasil, " +
-      profile.full_name +
-      "! Peran: " +
-      profile.role +
-      ". Dashboard sedang kita siapkan.",
+      "Login berhasil, " + profile.full_name +
+      "! Dashboard sedang kita siapkan.",
       true
     );
 
   } catch (error) {
 
-    showMessage(
-      error.message ||
-      "Terjadi kesalahan. Silakan coba lagi."
-    );
+    showMessage(error.message || "Terjadi kesalahan. Silakan coba lagi.");
 
   } finally {
 

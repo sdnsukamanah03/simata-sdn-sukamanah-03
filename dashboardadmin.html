@@ -1,0 +1,386 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Admin | siMATA</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fb;color:#17263d;font-family:'Plus Jakarta Sans',sans-serif}
+button{font-family:inherit;cursor:pointer}
+
+.layout{display:flex;min-height:100vh}
+
+/* SIDEBAR */
+.sidebar{
+ width:250px;background:#0b1d35;color:white;
+ padding:25px 18px;display:flex;flex-direction:column;
+ position:fixed;inset:0 auto 0 0;z-index:5;
+}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px 28px}
+.brand img{width:43px;height:43px;object-fit:contain;background:white;border-radius:10px;padding:3px}
+.brand b{font-size:20px;letter-spacing:1px}
+.brand b span{color:#62bfff}
+.brand small{display:block;color:#8ca5c3;font-size:9px;letter-spacing:1px;margin-top:3px}
+.menu-label{font-size:9px;color:#7189a8;letter-spacing:2px;font-weight:800;padding:12px}
+.menu{
+ display:flex;align-items:center;gap:12px;padding:13px 14px;
+ color:#a8bbd2;text-decoration:none;font-size:12px;
+ border-radius:9px;margin-bottom:5px;
+}
+.menu.active{background:#1b4775;color:white}
+.menu:hover{background:#ffffff12;color:white}
+.menu-icon{font-size:17px;width:20px;text-align:center}
+.sidebar-bottom{margin-top:auto;border-top:1px solid #ffffff18;padding:18px 8px 0}
+.school-logo{width:36px;height:36px;object-fit:contain;background:white;border-radius:8px;padding:3px}
+.school{display:flex;align-items:center;gap:10px;font-size:10px;color:#a8bbd2;line-height:1.5}
+
+/* MAIN */
+.main{margin-left:250px;width:calc(100% - 250px);padding:30px 36px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:34px}
+.breadcrumb{font-size:11px;color:#8b9bb0}
+.breadcrumb b{color:#263c58}
+.admin-info{display:flex;align-items:center;gap:11px}
+.avatar{width:40px;height:40px;border-radius:12px;background:#dceeff;color:#1769b3;display:grid;place-items:center;font-weight:800}
+.admin-info strong{display:block;font-size:11px}
+.admin-info small{font-size:10px;color:#8b9bb0}
+h1{font-size:25px;margin:0 0 8px;letter-spacing:-.8px}
+.subtitle{font-size:12px;color:#8795a8;margin:0}
+.welcome{display:flex;justify-content:space-between;align-items:end;margin-bottom:25px}
+.date{font-size:11px;color:#718198;background:white;border:1px solid #e8edf4;padding:10px 14px;border-radius:9px}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:25px}
+.card{background:white;border:1px solid #e9eef5;border-radius:14px;padding:20px;box-shadow:0 3px 12px #203b5c05}
+.stat-top{display:flex;justify-content:space-between;align-items:center}
+.stat-label{font-size:11px;color:#8290a4;font-weight:600}
+.stat-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:10px;background:#edf5ff;font-size:17px}
+.stat-number{font-size:29px;font-weight:800;margin-top:15px;letter-spacing:-1px}
+.stat-foot{font-size:10px;color:#94a1b2;margin-top:5px}
+
+.section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.section-head h2{font-size:15px;margin:0}
+.section-head p{font-size:10px;color:#8b99ab;margin:5px 0 0}
+.refresh{border:1px solid #dce5ef;background:white;color:#45617e;border-radius:8px;padding:9px 13px;font-size:10px;font-weight:700}
+.table-card{background:white;border:1px solid #e9eef5;border-radius:14px;overflow:hidden}
+.table-tools{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid #edf1f6;gap:10px}
+.search{width:240px;max-width:100%;border:1px solid #e0e7ef;border-radius:8px;padding:10px 12px;font:11px inherit;outline:none}
+.search:focus{border-color:#388fe2}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+th{text-align:left;background:#f9fbfd;color:#8a98aa;font-size:9px;letter-spacing:.7px;padding:14px 18px}
+td{padding:15px 18px;border-top:1px solid #f0f3f7;font-size:11px}
+.teacher-name{font-weight:700;color:#263c58}
+.teacher-email{font-size:10px;color:#98a4b3;margin-top:4px}
+.pill{display:inline-block;padding:5px 9px;border-radius:20px;font-size:9px;font-weight:700}
+.active{background:#e6f8ef;color:#16834e}
+.inactive{background:#fff0e9;color:#c16a37}
+.role{background:#edf4ff;color:#3974b8}
+.empty{text-align:center;color:#8b99ab;padding:35px;font-size:12px}
+.loading{padding:35px;text-align:center;color:#8290a4;font-size:12px}
+.footer{text-align:center;color:#a0acbb;font-size:10px;margin-top:30px}
+.error{display:none;background:#fff0ef;color:#a53b35;padding:13px;border-radius:9px;font-size:11px;margin-bottom:18px}
+
+.logout{width:100%;margin-top:15px;background:#ffffff10;color:#d2deec;border:1px solid #ffffff18;padding:11px;border-radius:8px;font-size:11px;font-weight:700}
+.logout:hover{background:#ffffff20}
+
+@media(max-width:1050px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .main{padding:25px 22px}
+}
+@media(max-width:700px){
+ .sidebar{width:68px;padding:20px 9px}
+ .brand{justify-content:center;padding:0 0 25px}
+ .brand img{width:43px}
+ .brand>div,.menu-label,.menu span:last-child,.school,.logout{display:none}
+ .menu{justify-content:center;padding:13px 5px}
+ .menu-icon{font-size:19px}
+ .main{margin-left:68px;width:calc(100% - 68px);padding:20px 14px}
+ .stats{gap:10px}
+ .card{padding:14px}
+ .stat-number{font-size:24px}
+ .welcome{align-items:start;gap:10px;flex-direction:column}
+ .date{display:none}
+ .topbar{margin-bottom:25px}
+}
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+<aside class="sidebar">
+ <div class="brand">
+  <img src="./Logo%20siMATA%20dengan%20Ikon%20Buku%20Digital.png" alt="siMATA">
+  <div><b>si<span>MATA</span></b><small>ADMINISTRATOR</small></div>
+ </div>
+
+ <div class="menu-label">MENU UTAMA</div>
+ <a class="menu active" href="admin.html"><span class="menu-icon">▦</span><span>Dashboard</span></a>
+ <a class="menu" href="#guru"><span class="menu-icon">♙</span><span>Data Guru</span></a>
+ <a class="menu" href="#guru"><span class="menu-icon">▤</span><span>Jurnal Guru</span></a>
+ <a class="menu" href="#guru"><span class="menu-icon">▣</span><span>Arsip PAT / PAS</span></a>
+ <a class="menu" href="#guru"><span class="menu-icon">◉</span><span>Data Siswa</span></a>
+
+ <div class="menu-label" style="margin-top:20px">PENGELOLAAN</div>
+ <a class="menu" href="#guru"><span class="menu-icon">♧</span><span>Instruksi Admin</span></a>
+ <a class="menu" href="#guru"><span class="menu-icon">⚙</span><span>Pengaturan</span></a>
+
+ <div class="sidebar-bottom">
+  <div class="school">
+   <img class="school-logo" src="./logo%20sdn%20sukamanah%2003.png" alt="Logo sekolah">
+   <span>SDN SUKAMANAH 03<br>Portal Manajemen Sekolah</span>
+  </div>
+  <button class="logout" id="logout">↪ Keluar dari akun</button>
+ </div>
+</aside>
+
+<main class="main">
+
+ <header class="topbar">
+  <div class="breadcrumb">siMATA / <b>Dashboard Admin</b></div>
+  <div class="admin-info">
+   <div class="avatar">A</div>
+   <div><strong id="adminName">Administrator</strong><small>Kepala Sekolah · Admin</small></div>
+  </div>
+ </header>
+
+ <div class="welcome">
+  <div>
+   <h1>Dashboard Admin</h1>
+   <p class="subtitle">Selamat datang di pusat kendali siMATA.</p>
+  </div>
+  <div class="date" id="today"></div>
+ </div>
+
+ <div class="error" id="error"></div>
+
+ <section class="stats">
+  <div class="card">
+   <div class="stat-top"><span class="stat-label">TOTAL GURU</span><span class="stat-icon">♙</span></div>
+   <div class="stat-number" id="totalGuru">—</div>
+   <div class="stat-foot">Seluruh akun guru terdaftar</div>
+  </div>
+  <div class="card">
+   <div class="stat-top"><span class="stat-label">AKUN AKTIF</span><span class="stat-icon">✓</span></div>
+   <div class="stat-number" id="aktif">—</div>
+   <div class="stat-foot">Guru dengan akses aktif</div>
+  </div>
+  <div class="card">
+   <div class="stat-top"><span class="stat-label">AKUN NONAKTIF</span><span class="stat-icon">⊘</span></div>
+   <div class="stat-number" id="nonaktif">—</div>
+   <div class="stat-foot">Akun yang dinonaktifkan</div>
+  </div>
+  <div class="card">
+   <div class="stat-top"><span class="stat-label">ADMIN</span><span class="stat-icon">♛</span></div>
+   <div class="stat-number" id="totalAdmin">—</div>
+   <div class="stat-foot">Pengelola sistem</div>
+  </div>
+ </section>
+
+ <section id="guru">
+  <div class="section-head">
+   <div>
+    <h2>Direktori Guru</h2>
+    <p>Daftar akun guru yang terdaftar dalam sistem.</p>
+   </div>
+   <button class="refresh" id="refresh">↻ Perbarui data</button>
+  </div>
+
+  <div class="table-card">
+   <div class="table-tools">
+    <strong style="font-size:11px">Data Pengguna</strong>
+    <input class="search" id="search" placeholder="Cari nama atau email...">
+   </div>
+
+   <div class="table-wrap">
+    <table>
+     <thead>
+      <tr>
+       <th>NAMA PENGGUNA</th>
+       <th>NIP</th>
+       <th>JENIS GURU</th>
+       <th>PERAN</th>
+       <th>STATUS</th>
+      </tr>
+     </thead>
+     <tbody id="teacherRows">
+      <tr><td colspan="5" class="loading">Memuat data pengguna...</td></tr>
+     </tbody>
+    </table>
+   </div>
+  </div>
+ </section>
+
+ <div class="footer">
+  © 2026 siMATA · SDN Sukamanah 03 · Sistem Manajemen Guru
+ </div>
+
+</main>
+</div>
+
+<script>
+const SUPABASE_URL = "https://ukqadoneibjptnrjiwog.supabase.co";
+const SUPABASE_KEY = "sb_publishable_nNKrvm1mRg-spJM-cINAKQ_zd4SCrHi";
+
+const session =
+  sessionStorage.getItem("simata_session") ||
+  localStorage.getItem("simata_session");
+
+function showError(text){
+ const el=document.getElementById("error");
+ el.textContent=text;
+ el.style.display="block";
+}
+
+function logout(){
+ localStorage.removeItem("simata_session");
+ sessionStorage.removeItem("simata_session");
+ window.location.href="index.html";
+}
+
+document.getElementById("logout").addEventListener("click",logout);
+
+document.getElementById("today").textContent =
+ new Intl.DateTimeFormat("id-ID",{
+  weekday:"long",day:"numeric",month:"long",year:"numeric"
+ }).format(new Date());
+
+let teachers=[];
+
+async function loadDashboard(){
+
+ if(!session){
+  window.location.href="index.html";
+  return;
+ }
+
+ let data;
+
+ try{
+  data=JSON.parse(session);
+ }catch{
+  logout();
+  return;
+ }
+
+ if(!data.access_token || !data.user_id){
+  logout();
+  return;
+ }
+
+ const headers={
+  "apikey":SUPABASE_KEY,
+  "Authorization":"Bearer "+data.access_token
+ };
+
+ try{
+
+  // Verifikasi identitas dan hak Admin ke database
+  const check=await fetch(
+   SUPABASE_URL+
+   "/rest/v1/profiles?id=eq."+
+   encodeURIComponent(data.user_id)+
+   "&select=full_name,role,is_active",
+   {headers}
+  );
+
+  const own=await check.json();
+
+  if(!check.ok || !own.length || own[0].role!=="admin" || !own[0].is_active){
+   logout();
+   return;
+  }
+
+  document.getElementById("adminName").textContent=own[0].full_name;
+
+  // Ambil seluruh profil yang boleh dilihat Admin
+  const response=await fetch(
+   SUPABASE_URL+
+   "/rest/v1/profiles?select=full_name,email,nip,teacher_type,role,is_active&order=full_name.asc",
+   {headers}
+  );
+
+  const result=await response.json();
+
+  if(!response.ok){
+   throw new Error(result.message || "Gagal mengambil data pengguna.");
+  }
+
+  teachers=result;
+
+  const guru=teachers.filter(x=>x.role==="guru");
+  const admin=teachers.filter(x=>x.role==="admin");
+
+  document.getElementById("totalGuru").textContent=guru.length;
+  document.getElementById("aktif").textContent=guru.filter(x=>x.is_active).length;
+  document.getElementById("nonaktif").textContent=guru.filter(x=>!x.is_active).length;
+  document.getElementById("totalAdmin").textContent=admin.length;
+
+  renderTeachers(guru);
+
+ }catch(error){
+  showError(error.message || "Tidak dapat memuat data.");
+  document.getElementById("teacherRows").innerHTML=
+   '<tr><td colspan="5" class="empty">Data belum dapat ditampilkan.</td></tr>';
+ }
+}
+
+function renderTeachers(list){
+
+ const tbody=document.getElementById("teacherRows");
+
+ if(!list.length){
+  tbody.innerHTML='<tr><td colspan="5" class="empty">Belum ada akun guru terdaftar.</td></tr>';
+  return;
+ }
+
+ tbody.innerHTML=list.map(item=>`
+  <tr>
+   <td>
+    <div class="teacher-name">${escapeHTML(item.full_name||"-")}</div>
+    <div class="teacher-email">${escapeHTML(item.email||"-")}</div>
+   </td>
+   <td>${escapeHTML(item.nip||"—")}</td>
+   <td>${escapeHTML(item.teacher_type||"Guru")}</td>
+   <td><span class="pill role">Guru</span></td>
+   <td>
+    <span class="pill ${item.is_active?"active":"inactive"}">
+     ${item.is_active?"Aktif":"Nonaktif"}
+    </span>
+   </td>
+  </tr>
+ `).join("");
+}
+
+function escapeHTML(value){
+ return String(value).replace(/[&<>"']/g,char=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ })[char]);
+}
+
+document.getElementById("search").addEventListener("input",event=>{
+ const keyword=event.target.value.toLowerCase();
+ const filtered=teachers.filter(x=>
+  x.role==="guru" &&
+  ((x.full_name||"").toLowerCase().includes(keyword) ||
+   (x.email||"").toLowerCase().includes(keyword) ||
+   (x.nip||"").toLowerCase().includes(keyword))
+ );
+ renderTeachers(filtered);
+});
+
+document.getElementById("refresh").addEventListener("click",()=>{
+ document.getElementById("error").style.display="none";
+ document.getElementById("teacherRows").innerHTML=
+  '<tr><td colspan="5" class="loading">Memperbarui data...</td></tr>';
+ loadDashboard();
+});
+
+loadDashboard();
+</script>
+
+</body>
+</html>

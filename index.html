@@ -2,721 +2,506 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071426">
-<title>siMATA | SDN Sukamanah 03</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>siMATA | SDN Sukamanah 03</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-*{box-sizing:border-box}
+    body {
+      font-family: 'DM Sans', sans-serif;
+      min-height: 100vh;
+      background: #eef2f8;
+      color: #17233d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
 
-body{
-  margin:0;
-  font-family:'Plus Jakarta Sans',sans-serif;
-  background:#071426;
-  color:white;
-  min-height:100vh;
-}
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      min-height: 650px;
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      box-shadow: 0 25px 80px rgba(23, 35, 61, .13);
+    }
 
-.page{
-  min-height:100vh;
-  display:grid;
-  grid-template-columns:1.12fr .88fr;
-}
+    .left {
+      padding: 48px;
+      color: white;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(63,140,255,.35), transparent 35%),
+        linear-gradient(145deg, #101e3d, #172f5b 60%, #1d4b83);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
 
-/* PANEL KIRI */
+    .brand-logos {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
 
-.left{
-  position:relative;
-  padding:45px 7%;
-  overflow:hidden;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  background:
-    radial-gradient(ellipse at 20% 20%,#174a83 0%,transparent 45%),
-    radial-gradient(ellipse at 90% 85%,#123a67 0%,transparent 40%),
-    linear-gradient(145deg,#0b1d35,#071426 75%);
-}
+    .brand-logos img {
+      width: 55px;
+      height: 55px;
+      object-fit: contain;
+      background: white;
+      border-radius: 14px;
+      padding: 5px;
+    }
 
-.left:before{
-  content:"";
-  position:absolute;
-  width:460px;
-  height:460px;
-  border:1px solid #ffffff12;
-  border-radius:50%;
-  right:-190px;
-  top:100px;
-  box-shadow:0 0 0 50px #ffffff08,0 0 0 100px #ffffff05;
-}
+    .brand-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
 
-.brand{
-  display:flex;
-  align-items:center;
-  gap:15px;
-  z-index:1;
-}
+    .brand-sub {
+      font-size: 11px;
+      color: #b8c9e7;
+      letter-spacing: 2px;
+      margin-top: 3px;
+    }
 
-.brand-logos{
-  display:flex;
-  align-items:center;
-  gap:9px;
-}
+    .hero { margin: 75px 0; position: relative; z-index: 1; }
 
-.brand-logo{
-  width:55px;
-  height:55px;
-  object-fit:contain;
-  background:white;
-  border-radius:12px;
-  padding:4px;
-}
+    .tag {
+      display: inline-block;
+      border: 1px solid rgba(255,255,255,.25);
+      background: rgba(255,255,255,.09);
+      padding: 8px 14px;
+      border-radius: 30px;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      margin-bottom: 24px;
+    }
 
-.brand-divider{
-  width:1px;
-  height:42px;
-  background:#ffffff35;
-}
+    .hero h1 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: clamp(34px, 4vw, 48px);
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
 
-.brand-name{
-  font-size:23px;
-  font-weight:800;
-  letter-spacing:1px;
-}
+    .hero h1 span { color: #79b5ff; }
 
-.brand-name span{color:#58b8ff}
+    .hero p {
+      max-width: 420px;
+      color: #c4d2e8;
+      font-size: 15px;
+      line-height: 1.8;
+    }
 
-.brand-sub{
-  font-size:10px;
-  color:#8da8c6;
-  letter-spacing:2px;
-  margin-top:4px;
-}
+    .features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
 
-.hero{
-  position:relative;
-  z-index:1;
-  max-width:590px;
-}
+    .feature {
+      padding: 16px;
+      border: 1px solid rgba(255,255,255,.13);
+      background: rgba(255,255,255,.07);
+      border-radius: 15px;
+      font-size: 12px;
+      color: #d9e5f6;
+    }
 
-.eyebrow{
-  color:#68c2ff;
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:3px;
-  margin-bottom:22px;
-}
+    .feature strong {
+      display: block;
+      color: white;
+      font-size: 13px;
+      margin-bottom: 5px;
+    }
 
-.hero h1{
-  font-size:clamp(38px,5vw,64px);
-  line-height:1.12;
-  letter-spacing:-2.5px;
-  margin:0 0 22px;
-  font-weight:800;
-}
+    .left-footer {
+      margin-top: 35px;
+      font-size: 11px;
+      color: #9db1d0;
+    }
 
-.hero h1 span{
-  background:linear-gradient(90deg,#62c6ff,#8b9cff);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-}
+    .right {
+      padding: 55px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
 
-.hero>p{
-  color:#9db2cc;
-  font-size:15px;
-  line-height:1.9;
-  max-width:440px;
-}
+    .school-logos {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 28px;
+    }
 
-.features{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:12px;
-  margin-top:38px;
-}
+    .school-logos img {
+      width: 65px;
+      height: 65px;
+      object-fit: contain;
+      padding: 5px;
+      border: 1px solid #edf0f5;
+      border-radius: 15px;
+      background: white;
+    }
 
-.feature{
-  padding:16px;
-  border:1px solid #ffffff16;
-  background:#ffffff08;
-  border-radius:13px;
-  backdrop-filter:blur(10px);
-}
+    .school-title {
+      text-align: center;
+      margin-bottom: 35px;
+    }
 
-.feature-icon{
-  font-size:20px;
-  margin-bottom:10px;
-}
+    .school-title h2 {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 25px;
+      font-weight: 800;
+      color: #17233d;
+    }
 
-.feature strong{
-  display:block;
-  font-size:12px;
-}
+    .school-title p {
+      color: #8290a7;
+      font-size: 12px;
+      margin-top: 7px;
+    }
 
-.feature small{
-  display:block;
-  color:#8fa8c3;
-  font-size:10px;
-  margin-top:5px;
-}
+    .welcome {
+      font-size: 23px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
 
-.left-footer{
-  font-size:10px;
-  color:#7188a5;
-  z-index:1;
-  letter-spacing:.5px;
-}
+    .desc {
+      color: #8490a4;
+      font-size: 13px;
+      margin-bottom: 28px;
+    }
 
-/* PANEL KANAN */
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 9px;
+      color: #35435d;
+    }
 
-.right{
-  background:#f5f8fc;
-  color:#14253e;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:35px;
-}
+    .field { margin-bottom: 20px; }
 
-.login{
-  width:100%;
-  max-width:410px;
-}
+    input {
+      width: 100%;
+      height: 51px;
+      border: 1px solid #e0e6ef;
+      background: #f9fafc;
+      border-radius: 12px;
+      padding: 0 15px;
+      font: inherit;
+      font-size: 13px;
+      outline: none;
+      transition: .2s;
+    }
 
-.login-logos{
-  display:flex;
-  align-items:center;
-  gap:13px;
-  margin-bottom:25px;
-}
+    input:focus {
+      border-color: #3478db;
+      background: white;
+      box-shadow: 0 0 0 4px rgba(52,120,219,.09);
+    }
 
-.login-logo{
-  width:65px;
-  height:65px;
-  object-fit:contain;
-  background:white;
-  border:1px solid #e7edf5;
-  border-radius:13px;
-  padding:5px;
-}
+    .password-wrap { position: relative; }
 
-.login-divider{
-  height:45px;
-  width:1px;
-  background:#dce4ef;
-}
+    .password-wrap input { padding-right: 65px; }
 
-.login-school{
-  font-size:10px;
-  line-height:1.6;
-  font-weight:800;
-  color:#52647b;
-  letter-spacing:.4px;
-}
+    .toggle {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 0;
+      background: none;
+      color: #3478db;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
 
-.login-top{margin-bottom:35px}
+    .login-btn {
+      width: 100%;
+      height: 52px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(110deg, #2467c8, #3989ee);
+      color: white;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 9px 22px rgba(39,112,207,.22);
+      transition: .2s;
+    }
 
-.tag{
-  display:inline-block;
-  background:#e5f2ff;
-  color:#1763a8;
-  padding:8px 12px;
-  border-radius:7px;
-  font-size:10px;
-  font-weight:800;
-  letter-spacing:1.5px;
-}
+    .login-btn:hover { transform: translateY(-2px); }
+    .login-btn:disabled { opacity: .65; cursor: wait; transform: none; }
 
-.login h2{
-  font-size:31px;
-  letter-spacing:-1px;
-  margin:20px 0 9px;
-}
+    .message {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 12px;
+      line-height: 1.5;
+      margin-top: 17px;
+    }
 
-.login-top p{
-  font-size:13px;
-  color:#8492a6;
-  line-height:1.7;
-  margin:0;
-}
+    .message.error {
+      display: block;
+      color: #a52d3b;
+      background: #fff0f1;
+      border: 1px solid #ffd9dd;
+    }
 
-label{
-  display:block;
-  font-size:12px;
-  font-weight:700;
-  margin:19px 0 9px;
-}
+    .message.success {
+      display: block;
+      color: #176b49;
+      background: #eaf8f1;
+      border: 1px solid #c8edda;
+    }
 
-.input-wrap{position:relative}
+    .security {
+      text-align: center;
+      font-size: 11px;
+      color: #9aa5b6;
+      margin-top: 25px;
+    }
 
-input:not([type=checkbox]){
-  width:100%;
-  padding:15px;
-  border:1px solid #dce4ef;
-  border-radius:10px;
-  outline:none;
-  background:white;
-  font:13px 'Plus Jakarta Sans',sans-serif;
-  color:#172b46;
-  transition:.2s;
-}
+    .bottom {
+      text-align: center;
+      font-size: 11px;
+      color: #a2acbb;
+      margin-top: 35px;
+    }
 
-input:focus{
-  border-color:#388fe2;
-  box-shadow:0 0 0 3px #388fe21c;
-}
-
-input::placeholder{color:#a6b1c0}
-
-.eye{
-  position:absolute;
-  right:13px;
-  top:50%;
-  transform:translateY(-50%);
-  border:0;
-  background:none;
-  color:#8492a6;
-  cursor:pointer;
-  font-size:11px;
-  font-weight:700;
-}
-
-.options{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-top:16px;
-}
-
-.options label{
-  margin:0;
-  font-size:11px;
-  color:#718096;
-  font-weight:500;
-}
-
-.options a{
-  font-size:11px;
-  color:#2476c5;
-  text-decoration:none;
-  font-weight:700;
-}
-
-.submit{
-  width:100%;
-  padding:16px;
-  border:0;
-  border-radius:10px;
-  color:white;
-  background:linear-gradient(100deg,#1764b5,#287fe0);
-  font:700 13px 'Plus Jakarta Sans',sans-serif;
-  margin-top:25px;
-  cursor:pointer;
-  box-shadow:0 9px 22px #287fe033;
-  transition:.2s;
-}
-
-.submit:hover{
-  transform:translateY(-2px);
-  box-shadow:0 12px 25px #287fe044;
-}
-
-.submit:disabled{
-  opacity:.65;
-  cursor:wait;
-  transform:none;
-}
-
-.notice{
-  display:none;
-  margin-top:16px;
-  padding:13px;
-  border-radius:9px;
-  font-size:12px;
-  line-height:1.6;
-}
-
-.security{
-  display:flex;
-  gap:10px;
-  align-items:center;
-  background:#eaf5ff;
-  padding:13px;
-  border-radius:10px;
-  margin-top:27px;
-  color:#54728f;
-  font-size:10px;
-  line-height:1.6;
-}
-
-.security b{color:#245f98}
-
-.bottom{
-  text-align:center;
-  font-size:10px;
-  color:#a2adbb;
-  margin-top:35px;
-  line-height:1.8;
-}
-
-/* RESPONSIVE */
-
-@media(max-width:850px){
-  .page{grid-template-columns:1fr}
-  .left{
-    min-height:350px;
-    padding:30px 8%;
-  }
-  .hero h1{font-size:42px}
-  .features{margin-top:22px}
-  .left-footer{margin-top:35px}
-  .right{
-    padding:45px 25px;
-    min-height:570px;
-  }
-}
-
-@media(max-width:420px){
-  .features{grid-template-columns:1fr 1fr}
-  .hero h1{font-size:35px}
-  .right{padding:38px 20px}
-  .brand-logo{width:46px;height:46px}
-  .brand-name{font-size:20px}
-}
-</style>
+    @media(max-width: 800px) {
+      body { padding: 12px; }
+      .container { grid-template-columns: 1fr; max-width: 500px; }
+      .left { padding: 30px; min-height: 380px; }
+      .hero { margin: 45px 0; }
+      .hero h1 { font-size: 36px; }
+      .features { display: none; }
+      .left-footer { margin-top: 0; }
+      .right { padding: 38px 28px; }
+    }
+  </style>
 </head>
 
 <body>
+  <main class="container">
 
-<div class="page">
-
-  <!-- IDENTITAS APLIKASI DAN SEKOLAH -->
-
-  <section class="left">
-
-    <div class="brand">
-
+    <section class="left">
       <div class="brand-logos">
-        <img
-          class="brand-logo"
-          src="./Logo%20siMATA%20dengan%20Ikon%20Buku%20Digital.png"
-          alt="Logo siMATA">
+        <img src="./Logo%20siMATA%20dengan%20Ikon%20Buku%20Digital.png" alt="Logo siMATA">
+        <img src="./logo%20sdn%20sukamanah%2003.png" alt="Logo sekolah">
+        <div>
+          <div class="brand-name">siMATA</div>
+          <div class="brand-sub">SISTEM MANAJEMEN GURU</div>
+        </div>
+      </div>
 
-        <div class="brand-divider"></div>
-
-        <img
-          class="brand-logo"
-          src="./logo%20sdn%20sukamanah%2003.png"
-          alt="Logo SDN Sukamanah 03">
+      <div class="hero">
+        <div class="tag">DIGITAL SCHOOL MANAGEMENT</div>
+        <h1>Satu Sistem.<br><span>Semua Terpantau.</span></h1>
+        <p>
+          Platform manajemen guru SDN Sukamanah 03 untuk
+          mengelola administrasi, jurnal pembelajaran,
+          arsip penilaian, dan data sekolah secara terintegrasi.
+        </p>
       </div>
 
       <div>
-        <div class="brand-name">si<span>MATA</span></div>
-        <div class="brand-sub">SISTEM MANAJEMEN GURU</div>
+        <div class="features">
+          <div class="feature">
+            <strong>01 / Jurnal Guru</strong>
+            Dokumentasi kegiatan pembelajaran.
+          </div>
+          <div class="feature">
+            <strong>02 / Arsip PAT & PAS</strong>
+            Pengelolaan dokumen penilaian.
+          </div>
+          <div class="feature">
+            <strong>03 / Data Sekolah</strong>
+            Informasi guru dan peserta didik.
+          </div>
+          <div class="feature">
+            <strong>04 / Monitoring</strong>
+            Pemantauan aktivitas secara terpusat.
+          </div>
+        </div>
+        <div class="left-footer">SDN SUKAMANAH 03 · DIGITAL WORKSPACE</div>
+      </div>
+    </section>
+
+    <section class="right">
+      <div class="school-logos">
+        <img src="./Logo%20siMATA%20dengan%20Ikon%20Buku%20Digital.png" alt="Logo siMATA">
+        <img src="./logo%20sdn%20sukamanah%2003.png" alt="Logo SDN Sukamanah 03">
       </div>
 
-    </div>
-
-    <div class="hero">
-
-      <div class="eyebrow">DIGITAL SCHOOL MANAGEMENT</div>
-
-      <h1>
-        Kelola Sekolah.<br>
-        <span>Lebih Mudah.</span>
-      </h1>
-
-      <p>
-        Satu ruang digital untuk mengelola aktivitas guru,
-        administrasi pembelajaran, dan informasi sekolah
-        secara lebih teratur dan terintegrasi.
-      </p>
-
-      <div class="features">
-
-        <div class="feature">
-          <div class="feature-icon">▤</div>
-          <strong>Jurnal Pembelajaran</strong>
-          <small>Catatan kegiatan mengajar</small>
-        </div>
-
-        <div class="feature">
-          <div class="feature-icon">▣</div>
-          <strong>Arsip Soal Ujian</strong>
-          <small>Dokumen PAT dan PAS</small>
-        </div>
-
-        <div class="feature">
-          <div class="feature-icon">♙</div>
-          <strong>Data Peserta Didik</strong>
-          <small>Pengelolaan data siswa</small>
-        </div>
-
-        <div class="feature">
-          <div class="feature-icon">◷</div>
-          <strong>Monitoring Guru</strong>
-          <small>Pantau aktivitas sekolah</small>
-        </div>
-
-      </div>
-    </div>
-
-    <div class="left-footer">
-      SDN SUKAMANAH 03 · DIGITAL TRANSFORMATION
-    </div>
-
-  </section>
-
-  <!-- HALAMAN LOGIN -->
-
-  <section class="right">
-
-    <div class="login">
-
-      <div class="login-logos">
-
-        <img
-          class="login-logo"
-          src="./Logo%20siMATA%20dengan%20Ikon%20Buku%20Digital.png"
-          alt="Logo siMATA">
-
-        <div class="login-divider"></div>
-
-        <img
-          class="login-logo"
-          src="./logo%20sdn%20sukamanah%2003.png"
-          alt="Logo SDN Sukamanah 03">
-
-        <div class="login-school">
-          SDN<br>SUKAMANAH 03
-        </div>
-
+      <div class="school-title">
+        <h2>SDN SUKAMANAH 03</h2>
+        <p>Sistem Informasi Manajemen Tenaga Administrasi dan Guru</p>
       </div>
 
-      <div class="login-top">
-
-        <span class="tag">PORTAL SEKOLAH</span>
-
-        <h2>Selamat datang 👋</h2>
-
-        <p>
-          Silakan masuk menggunakan akun siMATA
-          yang telah diberikan oleh Admin sekolah.
-        </p>
-
-      </div>
+      <div class="welcome">Selamat Datang 👋</div>
+      <p class="desc">Silakan masuk menggunakan akun yang telah diberikan Admin.</p>
 
       <form id="loginForm">
-
-        <label for="email">Alamat Email</label>
-
-        <div class="input-wrap">
-          <input
-            id="email"
-            type="email"
-            placeholder="nama@email.com"
-            autocomplete="username"
-            required>
+        <div class="field">
+          <label for="email">EMAIL</label>
+          <input id="email" type="email" placeholder="Masukkan email akun" required autocomplete="username">
         </div>
 
-        <label for="password">Kata Sandi</label>
-
-        <div class="input-wrap">
-
-          <input
-            id="password"
-            type="password"
-            placeholder="Masukkan kata sandi"
-            autocomplete="current-password"
-            required>
-
-          <button
-            class="eye"
-            type="button"
-            id="togglePassword">
-            LIHAT
-          </button>
-
+        <div class="field">
+          <label for="password">PASSWORD</label>
+          <div class="password-wrap">
+            <input id="password" type="password" placeholder="Masukkan password" required autocomplete="current-password">
+            <button class="toggle" type="button" id="togglePassword">LIHAT</button>
+          </div>
         </div>
 
-        <div class="options">
-
-          <label>
-            <input
-              type="checkbox"
-              id="remember"
-              style="width:auto;vertical-align:middle">
-            Ingat saya
-          </label>
-
-          <a href="mailto:djodjosuhardjo@gmail.com">
-            Butuh bantuan?
-          </a>
-
-        </div>
-
-        <button
-          class="submit"
-          id="loginButton"
-          type="submit">
-          MASUK KE siMATA →
+        <button class="login-btn" id="loginButton" type="submit">
+          MASUK KE SISTEM →
         </button>
 
-        <div class="notice" id="message" role="status"></div>
-
+        <div id="message" class="message" role="status" aria-live="polite"></div>
       </form>
 
-      <div class="security">
-        <span>🔒</span>
-        <span>
-          <b>Akses terbatas.</b><br>
-          Akun hanya diberikan oleh Admin SDN Sukamanah 03.
-        </span>
-      </div>
+      <div class="security">🔒 Akses terbatas untuk Admin dan Guru SDN Sukamanah 03</div>
+      <div class="bottom">© 2026 siMATA · SDN SUKAMANAH 03</div>
+    </section>
+  </main>
 
-      <div class="bottom">
-        © 2026 siMATA · SDN Sukamanah 03<br>
-        Platform Manajemen Sekolah Digital
-      </div>
+  <script>
+    const SUPABASE_URL = "https://ukqadoneibjptnrjiwog.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_nNKrvm1mRg-spJM-cINAKQ_zd4SCrHi";
 
-    </div>
+    const form = document.getElementById("loginForm");
+    const button = document.getElementById("loginButton");
+    const message = document.getElementById("message");
+    const passwordInput = document.getElementById("password");
+    const togglePassword = document.getElementById("togglePassword");
 
-  </section>
-
-</div>
-
-<script>
-const SUPABASE_URL =
-  "https://ukqadoneibjptnrjiwog.supabase.co";
-
-const SUPABASE_KEY =
-  "sb_publishable_nNKrvm1mRg-spJM-cINAKQ_zd4SCrHi";
-
-const form = document.getElementById("loginForm");
-const button = document.getElementById("loginButton");
-const message = document.getElementById("message");
-
-function showMessage(text, success=false) {
-  message.style.display = "block";
-  message.style.background = success ? "#dcfce7" : "#fee2e2";
-  message.style.color = success ? "#166534" : "#991b1b";
-  message.textContent = text;
-}
-
-document.getElementById("togglePassword").onclick = () => {
-  const field = document.getElementById("password");
-  const show = field.type === "password";
-
-  field.type = show ? "text" : "password";
-
-  document.getElementById("togglePassword").textContent =
-    show ? "SEMBUNYI" : "LIHAT";
-};
-
-form.addEventListener("submit", async (event) => {
-
-  event.preventDefault();
-
-  button.disabled = true;
-  button.textContent = "MEMERIKSA AKUN...";
-  message.style.display = "none";
-
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
-  try {
-
-    const authResponse = await fetch(
-      SUPABASE_URL + "/auth/v1/token?grant_type=password",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "apikey": SUPABASE_KEY
-        },
-        body: JSON.stringify({email, password})
-      }
-    );
-
-    const authData = await authResponse.json();
-
-    if (!authResponse.ok) {
-      throw new Error(
-        authData.msg ||
-        authData.message ||
-        "Email atau password tidak sesuai."
-      );
+    function showMessage(text, type) {
+      message.textContent = text;
+      message.className = "message " + type;
     }
 
-    const profileResponse = await fetch(
-      SUPABASE_URL +
-      "/rest/v1/profiles?id=eq." +
-      encodeURIComponent(authData.user.id) +
-      "&select=full_name,role,is_active",
-      {
-        headers: {
-          "apikey": SUPABASE_KEY,
-          "Authorization": "Bearer " + authData.access_token
+    togglePassword.addEventListener("click", function () {
+      const isPassword = passwordInput.type === "password";
+      passwordInput.type = isPassword ? "text" : "password";
+      togglePassword.textContent = isPassword ? "SEMBUNYI" : "LIHAT";
+    });
+
+    form.addEventListener("submit", async function (event) {
+      event.preventDefault();
+
+      const email = document.getElementById("email").value.trim();
+      const password = passwordInput.value;
+
+      button.disabled = true;
+      button.textContent = "MEMERIKSA AKUN...";
+      message.className = "message";
+      message.textContent = "";
+
+      try {
+        const loginResponse = await fetch(
+          SUPABASE_URL + "/auth/v1/token?grant_type=password",
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "apikey": SUPABASE_KEY
+            },
+            body: JSON.stringify({ email, password })
+          }
+        );
+
+        const loginData = await loginResponse.json();
+
+        if (!loginResponse.ok) {
+          throw new Error(
+            loginData.msg || loginData.message || loginData.error_description ||
+            "Email atau password tidak sesuai."
+          );
         }
-      }
-    );
 
-    const profiles = await profileResponse.json();
+        const accessToken = loginData.access_token;
+        const user = loginData.user;
 
-    if (!profileResponse.ok || !profiles.length) {
-      throw new Error("Profil akun tidak ditemukan. Hubungi Admin.");
-    }
+        const profileResponse = await fetch(
+          SUPABASE_URL + "/rest/v1/profiles?id=eq." +
+          encodeURIComponent(user.id) +
+          "&select=id,full_name,email,role,is_active",
+          {
+            headers: {
+              "apikey": SUPABASE_KEY,
+              "Authorization": "Bearer " + accessToken
+            }
+          }
+        );
 
-    const profile = profiles[0];
+        const profiles = await profileResponse.json();
 
-    if (!profile.is_active) {
-      await fetch(SUPABASE_URL + "/auth/v1/logout", {
-        method: "POST",
-        headers: {
-          "apikey": SUPABASE_KEY,
-          "Authorization": "Bearer " + authData.access_token
+        if (!profileResponse.ok) {
+          throw new Error("Tidak dapat memeriksa profil akun.");
         }
-      });
 
-      throw new Error("Akun sedang dinonaktifkan. Hubungi Admin.");
-    }
+        if (!profiles || profiles.length === 0) {
+          throw new Error("Profil akun tidak ditemukan. Hubungi Admin.");
+        }
 
-    const storage =
-      document.getElementById("remember").checked
-      ? localStorage
-      : sessionStorage;
+        const profile = profiles[0];
 
-    storage.setItem("simata_session", JSON.stringify({
-      access_token: authData.access_token,
-      refresh_token: authData.refresh_token,
-      user_id: authData.user.id,
-      role: profile.role,
-      full_name: profile.full_name
-    }));
+        if (!profile.is_active) {
+          throw new Error("Akun Anda sedang dinonaktifkan. Hubungi Admin.");
+        }
 
-    showMessage(
-      "Login berhasil, " + profile.full_name +
-      "! Dashboard sedang kita siapkan.",
-      true
-    );
+        // Simpan sesi agar halaman dashboard dapat memeriksa akun.
+        localStorage.setItem("simata_session", JSON.stringify({
+          access_token: accessToken,
+          refresh_token: loginData.refresh_token,
+          user: user
+        }));
 
-  } catch (error) {
+        if (profile.role === "admin") {
+          showMessage("Login berhasil! Mengalihkan ke Dashboard Admin...", "success");
+          window.location.href = "admin.html";
+        } else if (profile.role === "guru") {
+          showMessage("Login berhasil. Dashboard Guru sedang disiapkan.", "success");
+          button.disabled = false;
+          button.textContent = "MASUK KE SISTEM →";
+        } else {
+          localStorage.removeItem("simata_session");
+          throw new Error("Hak akses akun tidak dikenali. Hubungi Admin.");
+        }
 
-    showMessage(error.message || "Terjadi kesalahan. Silakan coba lagi.");
-
-  } finally {
-
-    button.disabled = false;
-    button.textContent = "MASUK KE siMATA →";
-
-  }
-
-});
-</script>
-
+      } catch (error) {
+        showMessage(error.message || "Terjadi kesalahan. Silakan coba lagi.", "error");
+        button.disabled = false;
+        button.textContent = "MASUK KE SISTEM →";
+      }
+    });
+  </script>
 </body>
 </html>
